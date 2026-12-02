@@ -9,10 +9,27 @@ on:
 permissions:
   contents: write
 
+env:
+  CARGO_TERM_COLOR: always
+
 jobs:
-  release:
-    name: Build Release
-    runs-on: ubuntu-latest
+  build:
+    name: Build ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-x86_64
+            os: ubuntu-latest
+            binary: rcli
+            archive: rcli-linux-x86_64.tar.gz
+
+          - platform: windows-x86_64
+            os: windows-latest
+            binary: rcli.exe
+            archive: rcli-windows-x86_64.zip
+
+    runs-on: ${{ matrix.os }}
 
     steps:
       - name: Checkout
@@ -21,17 +38,41 @@ jobs:
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
 
+      - name: Cache Rust
+        uses: Swatinem/rust-cache@v2
+
       - name: Build Release
         run: cargo build --release --all
 
-      - name: Package Binary
+      - name: Package Linux
+        if: runner.os == 'Linux'
+        shell: bash
         run: |
           mkdir -p release
-          cp target/release/rcli release/rcli-linux-x86_64
-          tar -czf rcli-linux-x86_64.tar.gz -C release rcli-linux-x86_64
+          cp target/release/${{ matrix.binary }} release/
+          tar -czf ${{ matrix.archive }} -C release ${{ matrix.binary }}
 
-      - name: Create GitHub Release
+      - name: Package Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force release
+          Copy-Item target/release/${{ matrix.binary }} release/
+          Compress-Archive -Path release/${{ matrix.binary }} -DestinationPath ${{ matrix.archive }}
+
+      - name: Generate SHA256
+        shell: bash
+        run: |
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            sha256sum "${{ matrix.archive }}" > "${{ matrix.archive }}.sha256"
+          else
+            sha256sum "${{ matrix.archive }}" > "${{ matrix.archive }}.sha256"
+          fi
+
+      - name: Upload Release Assets
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          files: rcli-linux-x86_64.tar.gz
+          files: |
+            ${{ matrix.archive }}
+            ${{ matrix.archive }}.sha256
