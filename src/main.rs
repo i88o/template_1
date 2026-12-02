@@ -7,4 +7,4 @@ use cli::Opts;
 fn main() {
     let opt = Opts::parse();
     println!("{:#?}", opt);
-}
+}ewe
