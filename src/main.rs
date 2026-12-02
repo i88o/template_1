@@ -9,4 +9,6 @@ fn main() {
     let opt = Opts::parse();
     println!("{:#?}", opt);
     println!("{:#?}", opt);
+    println!("{:#?}", opt);
+    println!("{:#?}", opt);
 }
