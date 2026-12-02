@@ -6,10 +6,9 @@ use clap::Parser;
 use rcli::cli::Opts;
 
 fn main() {
-let opt = Opts::parse();
-println!("{:#?}", opt);
-println!("{:#?}", opt);
-println!("{:#?}", opt);
-println!("{:#?}", opt);
-
+    let opt = Opts::parse();
+    println!("{:#?}", opt);
+    println!("{:#?}", opt);
+    println!("{:#?}", opt);
+    println!("{:#?}", opt);
 }
