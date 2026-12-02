@@ -1,0 +1,102 @@
+targets = [
+  # 你可以在这里指定需要检查的目标平台
+]
+
+[advisories]
+# 安全漏洞数据库的路径
+db-path = "~/.cargo/advisory-db"
+# 使用的安全漏洞数据库的URL
+db-urls = ["https://github.com/rustsec/advisory-db"]
+# 对于安全漏洞的处理级别，"deny" 表示禁止
+vulnerability = "deny"
+# 对于不再维护的 crate 发出警告
+unmaintained = "warn"
+# 对于被撤销的 crate 发出警告
+yanked = "warn"
+# 对于安全通知发出警告
+notice = "warn"
+# 忽略的安全漏洞 ID 列表
+ignore = [
+  # "RUSTSEC-0000-0000",
+]
+
+[licenses]
+# 对于没有检测到许可证的 crate，允许使用
+unlicensed = "allow"
+# 允许的许可证列表
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "Unicode-DFS-2016",
+  "MPL-2.0",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "CC0-1.0",
+]
+# 禁止的许可证列表
+deny = [
+  # "Nokia",
+]
+# 对于符合 copyleft 条款的许可证，发出警告
+copyleft = "warn"
+# 是否允许 OSI 和 FSF 都批准的许可证
+allow-osi-fsf-free = "neither"
+# 默认的许可证处理级别，"deny" 表示禁止
+default = "deny"
+# 许可证匹配的置信度阈值，值越高，要求匹配的许可证文本越严格
+confidence-threshold = 0.8
+# 例外情况列表，可以为某些 crate 指定特定的允许许可证
+exceptions = [
+  # { allow = ["Zlib"], name = "adler32", version = "*" },
+]
+
+[licenses.private]
+# 是否忽略未发布或仅发布到私有仓库的工作区 crate
+ignore = false
+# 私有注册表列表，若 crate 只发布到这些私有注册表中，将不会检查许可证
+registries = [
+  # "https://sekretz.com/registry",
+]
+
+[bans]
+# 对于检测到多个版本的 crate 发出警告
+multiple-versions = "warn"
+# 对于版本要求为 "*" 的 crate 允许
+wildcards = "allow"
+# 创建 dotgraph 时用于显示多个版本的最小化路径
+highlight = "all"
+# 允许的 crate 列表
+allow = [
+  # { name = "ansi_term", version = "=0.11.0" },
+]
+# 禁止的 crate 列表
+deny = [
+  # { name = "ansi_term", version = "=0.11.0" },
+]
+# 跳过的 crate 列表，在做重复检测时不会检查这些 crate
+skip = [
+  # { name = "ansi_term", version = "=0.11.0" },
+]
+# 跳过某些 crate 及其所有传递依赖，最多深度限制
+skip-tree = [
+  # { name = "ansi_term", version = "=0.11.0", depth = 20 },
+]
+
+[sources]
+# 当 crate 来自不在允许列表中的仓库时，发出警告
+unknown-registry = "warn"
+# 当 crate 来自不在允许列表中的 Git 仓库时，发出警告
+unknown-git = "warn"
+# 允许的仓库注册表 URL 列表
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+# 允许的 Git 仓库 URL 列表
+allow-git = []
+
+[sources.allow-org]
+# 允许来自 GitHub 组织的 Git 源
+github = []
+# 允许来自 GitLab 组织的 Git 源
+gitlab = []
+# 允许来自 Bitbucket 组织的 Git 源
+bitbucket = []
