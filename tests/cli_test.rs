@@ -1,8 +1,7 @@
-
 use clap::Parser;
-use rcli::cli::{CsvOpts, Opts, SubCommands};
-use std::fs;
+use rcli::cli::{Opts, SubCommands};
 
+use std::fs;
 #[test]
 fn test_csv_command() {
     let temp_dir = tempfile::tempdir().unwrap();
@@ -10,12 +9,7 @@ fn test_csv_command() {
 
     fs::write(&input_file, "name,age\nTom,18\n").unwrap();
 
-    let args = vec![
-        "rcli",
-        "csv",
-        "--input",
-        input_file.to_str().unwrap(),
-    ];
+    let args = vec!["rcli", "csv", "--input", input_file.to_str().unwrap()];
 
     let opts = Opts::try_parse_from(args).unwrap();
 
@@ -59,12 +53,7 @@ fn test_custom_arguments() {
 
 #[test]
 fn test_missing_input_file() {
-    let args = vec![
-        "rcli",
-        "csv",
-        "--input",
-        "not_exist.csv",
-    ];
+    let args = vec!["rcli", "csv", "--input", "not_exist.csv"];
 
     let result = Opts::try_parse_from(args);
 
